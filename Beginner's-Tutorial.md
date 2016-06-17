@@ -30,7 +30,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 2. From the *File* menu, select *Manage packages*.
 3. Find "bdmm" in the list of packages shown, select it and then click "Install/Upgrade":
 
-[[screens/1-install-bdmm.png|width=500px]]
+[[screens/1-install-bdmm.png|width=600px]]
 
 (Note the actual version of bdmm may differ from the version shown in
 the figure. This is normal.)
@@ -89,7 +89,7 @@ the working directory, this can be found in the `examples/` directory shown
 when the file selection dialog box loads.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
-[[screens/4-alignment-loaded.png |width=500px]]
+[[screens/4-alignment-loaded.png |width=600px]]
 
 ## Setting up dates
 
@@ -105,14 +105,14 @@ Once the data is loaded, the next step is to specify the times at which the sequ
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
 
-[[screens/5-tip-dates.png |width=500px]]
+[[screens/5-tip-dates.png |width=600px]]
 
 After clicking "OK" you should find that the tip date table is populated with
 times that match those in the sequence headers, and that the last column of the
 table contains "heights" (times before most recent sample) calculated from the
 times:
 
-[[screens/5b-tip-dates-set.png |width=500px]]
+[[screens/5b-tip-dates-set.png |width=600px]]
 
 ## Setting up locations
 
@@ -129,12 +129,12 @@ to set the sample times:
    radio button and select group 2 from the drop-down menu.  (Note again that the
    underscore character is already chosen as the delimiter.)
 
-[[screens/6-tip-types.png |width=500px]]
+[[screens/6-tip-types.png |width=600px]]
 
 After clicking "OK" you should find that the tip location table is populated
 with locations that match those in the sequence headers, as follows:
 
-[[screens/6b-tip-types-set.png |width=500px]]
+[[screens/6b-tip-types-set.png |width=600px]]
 
 ## Substitution model
 
@@ -147,7 +147,7 @@ empirically estimated from the alignment. To configure this in BEAUti:
 
 The BEAUti panel should now look like the following:
 
-[[screens/7-sitemodel.png |width=500px]]
+[[screens/7-sitemodel.png |width=600px]]
 
 Note that the "Substitution rate" defined on this panel should be left
 non-estimated - we use the "Clock rate" defined in the "Clock Model" panel to
@@ -165,7 +165,7 @@ site per year.  Usually the precise value is unknown and so the default behaviou
 We set the clock rate to 0.005 to speed up mixing. The Clock
 Model panel should now look like this:
 
-[[screens/8-strict-clock.png|width=500px]]
+[[screens/8-strict-clock.png|width=600px]]
 
 ## Adjusting Priors
 
@@ -173,27 +173,27 @@ Because bdmm is a model-based prior on the (multi-type) tree distribution, setti
 
 Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the tree prior:
 
-[[screens/9-priors.png |width=500px]]
+[[screens/9-priors.png |width=600px]]
 
 Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you will need to change this. 
 
-[[screens/9b-treeprior-expanded.png |width=500px]]
+[[screens/9b-treeprior-expanded.png |width=600px]]
 
 
 Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, two of which are 0. They correspond to the time interval before sampling for each of the 2 types.
 
-[[screens/9c-sampling-change-time.png|width=500px]]
+[[screens/9c-sampling-change-time.png|width=600px]]
 
 Click the arrows on the left-hand side of each parameter to alter
    the details of these priors, e.g. let us set the rateMatrix prior distribution to Exp(1):
 
-[[screens/9d-prior-rateMatrix.png |width=500px]]
+[[screens/9d-prior-rateMatrix.png |width=600px]]
 
 Finally, the Priors panel should look like this: 
 
-[[screens/9e-priors-set.png |width=500px]]
+[[screens/9e-priors-set.png |width=600px]]
 
 
 We'll use the default set-up for the MCMC and save our file as usual. 
