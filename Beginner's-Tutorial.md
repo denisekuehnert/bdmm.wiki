@@ -88,7 +88,7 @@ the working directory, this can be found in the `examples/` directory shown
 when the file selection dialog box loads.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
-[[images_tutorial_short/SeqsLoaded.png]]
+[[screens/4-alignment-loaded.png]]
 
 ## Setting up dates
 
@@ -104,14 +104,14 @@ Once the data is loaded, the next step is to specify the times at which the sequ
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
 
-[[images_tutorial_short/TipDates.png]]
+[[screens/5-tip-dates.png]]
 
 After clicking "OK" you should find that the tip date table is populated with
 times that match those in the sequence headers, and that the last column of the
 table contains "heights" (times before most recent sample) calculated from the
 times:
 
-[[images_tutorial_short/TipDates2.png]]
+[[screens/5b-tip-dates-set.png]]
 
 ## Setting up locations
 
@@ -128,12 +128,12 @@ to set the sample times:
    radio button and select group 2 from the drop-down menu.  (Note again that the
    underscore character is already chosen as the delimiter.)
 
-[[images_tutorial_short/TipLocations.png]]
+[[screens/6-tip-types.png]]
 
 After clicking "OK" you should find that the tip location table is populated
 with locations that match those in the sequence headers, as follows:
 
-[[images_tutorial_short/TipLocations2.png]]
+[[screens/6b-tip-types-set.png]]
 
 ## Substitution model
 
@@ -146,10 +146,10 @@ empirically estimated from the alignment. To configure this in BEAUti:
 
 The BEAUti panel should now look like the following:
 
-[[images_tutorial_short/SiteModel.png]]
+[[screens/7-sitemodel.png]]
 
 Note that the "Substitution rate" defined on this panel should be left
-unestimated - we use the "Clock rate" defined in the "Clock Model" panel to
+non-estimated - we use the "Clock rate" defined in the "Clock Model" panel to
 determine the average per unit time rate of sequence evolution.  Used this way,
 the "substitution rate" is therefore not actually a rate (it's actually
 dimensionless) but is instead a rate multiplier that in our case we fix at 1.
@@ -159,16 +159,12 @@ dimensionless) but is instead a rate multiplier that in our case we fix at 1.
 For this analysis we assume a strict clock. Since our alignment contains
 sequences sampled at different times and those times are measured in years, we
 must use a real clock rate expressed in units of expected substitutions per
-site per year.  Usually the precise value is uknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  For this data, however, we happen to know the true value quite well and so we can fix the clock rate to this known value.
+site per year.  Usually the precise value is unknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  
 
-To do this, first open the Mode menu and uncheck the "Automatic set clock rate" option:
-
-[[images_tutorial_short/ClockNoAuto.png]]
-
-Then, set the clock rate to 0.005 and uncheck the estimate checkbox. The Clock
+We set the clock rate to 0.005 to speed up mixing. The Clock
 Model panel should now look like this:
 
-[[images_tutorial_short/ClockRate.png]]
+[[screens/8-strict-clock.png]]
 
 ## Adjusting Priors
 
