@@ -41,8 +41,9 @@ Finally, **restart BEAUti.**  This is very important.  Strange behaviour will re
 
 ## Loading the Template
 
-From the *File* menu, select *Template* and then choose *MultiTypeBirthDeath*:
-[[images_tutorial_short/MultiTypeTreeTemplate.png]]
+From the *File* scmenu, select *Template* and then choose *MultiTypeBirthDeath*:
+
+[[screens/2-choose-bdmm-template.png]]
 
 ## Loading the data
 
@@ -76,7 +77,7 @@ In this tutorial we will be using the influenza sequence data which is
 distributed with MultiTypeTree.  To make this easy to find, open the *File*
 menu and select *Set working dir*.  Then, from the submenu that appears, select
 *MultiTypeTree*.
-[[images_tutorial_short/SetWD.png]]
+[[screens/3-set-working-dir.png]]
 
 (This step is not required when loading your own data.)
 
