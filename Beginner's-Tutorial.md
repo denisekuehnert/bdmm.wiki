@@ -138,12 +138,7 @@ with locations that match those in the sequence headers, as follows:
 
 ## Substitution model
 
-For this analysis, we will use the HKY substitution model with base frequencies
-empirically estimated from the alignment. To configure this in BEAUti:
-
-1. Switch to the "Site Model" panel.
-2. Select HKY from the drop-down menu (the default option is JC69).
-3. Select "Empirical" from the drop-down menu to the right of the "Frequencies" label.
+For this analysis, we will use the HKY substitution model with 4 gamma categories and estimated base frequencies. To configure this in BEAUti, switch to the "Site Model" panel, change the number of gamma categories and select HKY from the drop-down menu (the default option is JC69). We also want the proportionInvariant parameter to be nonzero and estimated to account for invariant sites in our alignment. 
 
 The BEAUti panel should now look like the following:
 
@@ -160,10 +155,7 @@ dimensionless) but is instead a rate multiplier that in our case we fix at 1.
 For this analysis we assume a strict clock. Since our alignment contains
 sequences sampled at different times and those times are measured in years, we
 must use a real clock rate expressed in units of expected substitutions per
-site per year.  Usually the precise value is unknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  
-
-We set the clock rate to 0.005 to speed up mixing. The Clock
-Model panel should now look like this:
+site per year.  Usually the precise value is unknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  We set the clock rate to 0.005 to speed up mixing. The Clock Model panel should now look like this:
 
 [[screens/8-strict-clock.png|width=600px]]
 
@@ -175,19 +167,19 @@ Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the t
 
 [[screens/9-priors.png |width=600px]]
 
+
+Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, two of which are 0. They correspond to the time interval before sampling for each of the 2 types.
+
+[[screens/9c-sampling-change-time.png|width=600px]]
+
 Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you will need to change this. 
 
 [[screens/9b-treeprior-expanded.png |width=600px]]
 
-
-Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, two of which are 0. They correspond to the time interval before sampling for each of the 2 types.
-
-[[screens/9c-sampling-change-time.png|width=600px]]
-
 Click the arrows on the left-hand side of each parameter to alter
-   the details of these priors, e.g. let us set the rateMatrix prior distribution to Exp(1):
+   the details of these priors. For example, we will set the rateMatrix prior distribution to Exp(1):
 
 [[screens/9d-prior-rateMatrix.png |width=600px]]
 
@@ -196,7 +188,8 @@ Finally, the Priors panel should look like this:
 [[screens/9e-priors-set.png |width=600px]]
 
 
-We'll use the default set-up for the MCMC and save our file as usual. 
+We will use the default set-up for the MCMC and save our file as usual. 
+
 
 # Running the analysis using BEAST
 
@@ -232,19 +225,15 @@ The "Traces" table will then be populated with parameters and summary
 statistics corresponding to our structured coalescent analysis.
 
 Important traces are:
-* `migModel.t:h3n2_2deme.popSize_*`: These give the (effective) structured coalescent
-  population sizes for each of the locations in your model.
+* `R0.t:h3n2_2deme1` and `R0.t:h3n2_2deme2`: These give the effective reproduction numbers for deme A and B, respectively.
 
-* `migModel.t:h3n2_2deme.rateMatrix_A_B`: These give the structured coalescent
-  immigration rates from B to A.
+* `rateMatrix.t:h3n2_2deme1`	`rateMatrix.t:h3n2_2deme2`: These give the (per lineage per year) migration rates from deme A to B and vice versa.
 
 * `Tree.t:h3n2_2deme.count_A_to_B`: these give the actual number of ancestral
-  migrations from location A to location B (**backward in time**).
+  migrations from location A to location B.
 
 The panels tabs at the top-right of the window can be used to display one or
-more selected traces in various ways.  For example, selecting the three
-population size traces and choosing the "Marginal prob distribution" panel
-results in the following useful comparison between the sampled population size
+more selected traces in various ways.  For example, selecting the two R0 traces and choosing the "Marginal prob distribution" panel results in the following useful comparison between the sampled population size
 marginal posterior distributions:
 
 [[images_tutorial_short/Tracer.png]]
@@ -254,7 +243,7 @@ threshold for acceptability. If this analysis were part of a serious study you
 would want to run the chain for another few million iterations to improve
 these. (In BEAST 2, analyses can be resumed - the samples you've already
 acquired will not be wasted.) For the purposes of this tutorial, however, these
-values are acceptible.
+values are acceptable.
 
 ## Tree log visualization
 
