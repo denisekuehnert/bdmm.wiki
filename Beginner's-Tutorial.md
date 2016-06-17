@@ -177,22 +177,23 @@ Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the t
 
 Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
-   is correct, but in general you will need to change this:
+   is correct, but in general you will need to change this. 
 
 [[screens/9b-treeprior-expanded.png |width=500px]]
 
 
-Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). 
+Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, two of which are 0. They correspond to the time interval before sampling for each of the 2 types.
 
 [[screens/9c-sampling-change-time.png|width=500px]]
 
 Click the arrows on the left-hand side of each parameter to alter
    the details of these priors, e.g. let us set the rateMatrix prior distribution to Exp(1):
-[[screens]/9d-prior-rateMatrix.png |width=500px]
+
+[[screens/9d-prior-rateMatrix.png |width=500px]]
 
 Finally, the Priors panel should look like this: 
 
-[[screens]/9e-priors-set.png |width=500px]
+[[screens/9e-priors-set.png |width=500px]]
 
 
 We'll use the default set-up for the MCMC and save our file as usual. 
