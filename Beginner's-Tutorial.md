@@ -30,7 +30,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 2. From the *File* menu, select *Manage packages*.
 3. Find "bdmm" in the list of packages shown, select it and then click "Install/Upgrade":
 
-[[images_tutorial_short/PackageManager.png]]
+[[screens/1-install-bdmm.png]]
 
 (Note the actual version of bdmm may differ from the version shown in
 the figure. This is normal.)
