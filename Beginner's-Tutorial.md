@@ -41,7 +41,7 @@ Finally, **restart BEAUti.**  This is very important.  Strange behaviour will re
 
 ## Loading the Template
 
-From the *File* menu, select *Template* and then choose *MultiTypeTree*:
+From the *File* menu, select *Template* and then choose *MultiTypeBirthDeath*:
 [[images_tutorial_short/MultiTypeTreeTemplate.png]]
 
 ## Loading the data
@@ -137,7 +137,7 @@ with locations that match those in the sequence headers, as follows:
 ## Substitution model
 
 For this analysis, we will use the HKY substitution model with base frequencies
-empirically estiamted from the alignment. To configure this in BEAUti:
+empirically estimated from the alignment. To configure this in BEAUti:
 
 1. Switch to the "Site Model" panel.
 2. Select HKY from the drop-down menu (the default option is JC69).
