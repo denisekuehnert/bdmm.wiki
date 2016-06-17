@@ -30,7 +30,7 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 2. From the *File* menu, select *Manage packages*.
 3. Find "bdmm" in the list of packages shown, select it and then click "Install/Upgrade":
 
-[[screens/1-install-bdmm.png]]
+[[screens/1-install-bdmm.png|width=500px]]
 
 (Note the actual version of bdmm may differ from the version shown in
 the figure. This is normal.)
@@ -41,9 +41,9 @@ Finally, **restart BEAUti.**  This is very important.  Strange behaviour will re
 
 ## Loading the Template
 
-From the *File* scmenu, select *Template* and then choose *MultiTypeBirthDeath*:
+From the *File* menu, select *Template* and then choose *MultiTypeBirthDeath*:
 
-[[screens/2-choose-bdmm-template.png]]
+[[screens/2-choose-bdmm-template.png |width=300px]]
 
 ## Loading the data
 
@@ -77,7 +77,7 @@ In this tutorial we will be using the influenza sequence data which is
 distributed with MultiTypeTree.  To make this easy to find, open the *File*
 menu and select *Set working dir*.  Then, from the submenu that appears, select
 *MultiTypeTree*.
-[[screens/3-set-working-dir.png]]
+[[screens/3-set-working-dir.png |width=300px]]
 
 (This step is not required when loading your own data.)
 
@@ -88,7 +88,7 @@ the working directory, this can be found in the `examples/` directory shown
 when the file selection dialog box loads.
 
 Once this file is loaded, your BEAUti screen should look something like the following:
-[[screens/4-alignment-loaded.png]]
+[[screens/4-alignment-loaded.png |width=500px]]
 
 ## Setting up dates
 
@@ -104,14 +104,14 @@ Once the data is loaded, the next step is to specify the times at which the sequ
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
 
-[[screens/5-tip-dates.png]]
+[[screens/5-tip-dates.png |width=500px]]
 
 After clicking "OK" you should find that the tip date table is populated with
 times that match those in the sequence headers, and that the last column of the
 table contains "heights" (times before most recent sample) calculated from the
 times:
 
-[[screens/5b-tip-dates-set.png]]
+[[screens/5b-tip-dates-set.png |width=500px]]
 
 ## Setting up locations
 
@@ -128,12 +128,12 @@ to set the sample times:
    radio button and select group 2 from the drop-down menu.  (Note again that the
    underscore character is already chosen as the delimiter.)
 
-[[screens/6-tip-types.png]]
+[[screens/6-tip-types.png |width=500px]]
 
 After clicking "OK" you should find that the tip location table is populated
 with locations that match those in the sequence headers, as follows:
 
-[[screens/6b-tip-types-set.png]]
+[[screens/6b-tip-types-set.png |width=500px]]
 
 ## Substitution model
 
@@ -146,7 +146,7 @@ empirically estimated from the alignment. To configure this in BEAUti:
 
 The BEAUti panel should now look like the following:
 
-[[screens/7-sitemodel.png]]
+[[screens/7-sitemodel.png |width=500px]]
 
 Note that the "Substitution rate" defined on this panel should be left
 non-estimated - we use the "Clock rate" defined in the "Clock Model" panel to
@@ -164,7 +164,7 @@ site per year.  Usually the precise value is unknown and so the default behaviou
 We set the clock rate to 0.005 to speed up mixing. The Clock
 Model panel should now look like this:
 
-[[screens/8-strict-clock.png]]
+[[screens/8-strict-clock.png|width=500px]]
 
 ## Adjusting Priors
 
