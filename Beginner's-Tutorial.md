@@ -172,6 +172,8 @@ Model panel should now look like this:
 Because bdmm is a model-based prior on the (multi-type) tree distribution, setting up the "Priors" panel is a particularly important part of setting up this analysis.
 
 1. Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the tree prior.
+[[screens/9-priors.png |width=500px]]
+
 2. Ensure the value shown in the "number of demes" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you will need to change this.
@@ -182,49 +184,6 @@ Because bdmm is a model-based prior on the (multi-type) tree distribution, setti
    the details of these priors.
 
 With the parameter priors de-expanded, the panel should finally appear as below:
-
-[[images_tutorial_short/Priors.png]]
-
-## MCMC Settings
-
-In the MCMC panel, we can adjust the number of steps to use in the MCMC chain
-that will be used to sample from the joint posterior over multi-type trees and
-all of the model parameters.  In this case, we will reduce the default of
-10 million steps down to 3 million steps.
-
-This panel also lets us adjust the fraction of sampled states that are written
-to the log and tree log files.
-
-Notice that the MultiTypeTree template provides two special log types: the first is
-"maptreelog".  This produces a file containing running estimates of the
-*maximum a posteriori* multi-type tree over the course of the analysis.  For
-this particular log type, the sampling period defined in the "Log Every" field
-also determines the fraction of trees that will be assessed as MAP tree
-candidates.  The default value therefore causes only 1 tree in every 10000 to
-be considered for this position:
-
-[[images_tutorial_short/MCMC.png]]
-
-Using smaller sampling periods will improve the accuracy of the MAP estimate at
-the expense of increased time spent writing trees to disk and increased log
-file size.
-
-The second MultiTypeTree specific log type is the "typednodetreelog".  This
-records trees in which only the coalescent nodes are annotated with ancestral
-locations.  The log file can be analyzed using TreeAnnotator to produce a
-summary tree.
-
-## Saving the analysis specification
-
-At this point we have fully specified our analysis in BEAUti.  To actually run
-it, we need to save the model to an XML file and then run BEAST on that file.
-To save the model, simply select *Save* from the *File* menu:
-
-[[images_tutorial_short/FileSave.png]]
-
-Then enter a useful filename.  For this analysis, something like "h3n2_2deme" will
-suffice.  BEAUti will automatically append ".xml" to the file name you specify.
-
 
 # Running the analysis using BEAST
 
