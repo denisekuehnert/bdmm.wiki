@@ -171,21 +171,31 @@ Model panel should now look like this:
 
 Because bdmm is a model-based prior on the (multi-type) tree distribution, setting up the "Priors" panel is a particularly important part of setting up this analysis.
 
-1. Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the tree prior.
+Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the tree prior:
+
 [[screens/9-priors.png |width=500px]]
 
-2. Ensure the value shown in the "number of demes" spinner is equal to the
+Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
-   is correct, but in general you will need to change this.
+   is correct, but in general you will need to change this:
+
 [[screens/9b-treeprior-expanded.png |width=500px]]
 
-3. Check the "estimate" checkboxes to the right of the population size vector
-   and migration rate matrix tables. (These tables allow us to modify the
-   initial values of these parameters, or fix them to known values.)
-4. Click the arrows on the left-hand side of each of these parameters to alter
-   the details of these priors.
 
-With the parameter priors de-expanded, the panel should finally appear as below:
+Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). 
+
+[[screens/9c-sampling-change-time.png|width=500px]]
+
+Click the arrows on the left-hand side of each parameter to alter
+   the details of these priors, e.g. let us set the rateMatrix prior distribution to Exp(1):
+[[screens]/9d-prior-rateMatrix.png |width=500px]
+
+Finally, the Priors panel should look like this: 
+
+[[screens]/9e-priors-set.png |width=500px]
+
+
+We'll use the default set-up for the MCMC and save our file as usual. 
 
 # Running the analysis using BEAST
 
