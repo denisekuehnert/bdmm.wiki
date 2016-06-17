@@ -171,25 +171,17 @@ Model panel should now look like this:
 
 ## Adjusting Priors
 
-Because the structured coalescent is a model-based prior on the (multi-type)
-tree distribution, setting up the "Priors" panel is a particularly important
-part of setting up this analysis.
+Because bdmm is a model-based prior on the (multi-type) tree distribution, setting up the "Priors" panel is a particularly important part of setting up this analysis.
 
-1. Click the arrow to the left of the `structuredCoalescent.t:h3n2_2deme` parameter
-   to expand the tree prior.
+1. Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the tree prior.
 2. Ensure the value shown in the "number of demes" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you will need to change this.
 3. Check the "estimate" checkboxes to the right of the population size vector
    and migration rate matrix tables. (These tables allow us to modify the
    initial values of these parameters, or fix them to known values.)
-4. Use the drop-down menus to change the priors for the `popSizes.t:h3n2` and
-   `rateMatrix.t:h3n2` parameters to "Uniform".
-5. Click the arrows on the left-hand side of each of these parameters to alter
-   the details of these priors, changing the Lower and Upper bounds of the
-   distributions to 0.1 and 3 respectively. (These are very tight priors which
-   we use here to reduce the run time needed for the analysis.  You will want
-   to think carefully about the values you use here for any other data.)
+4. Click the arrows on the left-hand side of each of these parameters to alter
+   the details of these priors.
 
 With the parameter priors de-expanded, the panel should finally appear as below:
 
@@ -242,9 +234,6 @@ To run the analysis, simply start BEAST 2 in the manner appropriate for your
 platform, then select the file you generated in the last section as the input
 file.  (Refer to the documentation provided at
 [www.beast2.org](http://www.beast2.org/) for detailed instructions.)
-
-The 3 million steps require on the order of 6 minutes to complete on a modern
-computer.
 
 **If for some reason you have trouble running BEAST on the computer you are
 using for the tutorial or if anything else goes wrong, you can
