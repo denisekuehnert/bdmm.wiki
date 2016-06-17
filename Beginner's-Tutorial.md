@@ -177,6 +177,8 @@ Because bdmm is a model-based prior on the (multi-type) tree distribution, setti
 2. Ensure the value shown in the "number of demes" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you will need to change this.
+[[screens/9b-treeprior-expanded.png |width=500px]]
+
 3. Check the "estimate" checkboxes to the right of the population size vector
    and migration rate matrix tables. (These tables allow us to modify the
    initial values of these parameters, or fix them to known values.)
