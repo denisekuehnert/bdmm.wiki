@@ -1,9 +1,11 @@
 # Introduction
 
-In this tutorial (adapted from Tim Vaughan's [MultiTypeTree tutorial](https://github.com/CompEvol/MultiTypeTree/wiki/Beginner's-Tutorial-(short-version))), we will use the [BEAST 2](http://www.beast2.org/) package
+In this tutorial (adapted from Tim Vaughan's [Structured Coalescent tutorial](https://github.com/CompEvol/MultiTypeTree/wiki/Beginner's-Tutorial-(short-version))), we will use the [BEAST 2](http://www.beast2.org/) package
 [bdmm](https://github.com/denisekuehnert/bdmm) to perform a Bayesian
 phylogenetic analysis of an influenza data set using the multi-type birth-death
 model.
+(Note that both, the structured coalescent and the multi-type birth-death model, are tree priors implemented in BEAST2. Both of them utilize the multi-type tree structure of the MultiTypeTree package. While the structured coalescent is part of the MultiTypeTree package, the birth-death migration model has its own package bdmm.)
+
 
 The data set used in this tutorial is a thinned (60 sequence) subset of the
 (980 sequence) data set used in the publication [Vaughan et al.,
@@ -35,13 +37,13 @@ You can easily install this package via BEAUti's package manager.  To do this, f
 (Note the actual version of bdmm may differ from the version shown in
 the figure. This is normal.)
 
-Finally, **restart BEAUti.**  This is very important.  Strange behaviour will result if you do not restart the program.
+Finally, **restart BEAUti.**  This is very important.  Strange behaviour may result if you do not restart the program.
 
 # Setting up the analysis using BEAUti
 
 ## Loading the Template
 
-From the *File* menu, select *Template* and then choose *MultiTypeBirthDeath*:
+A BEAUTI template defines the basic structure and contents of your XML file. Because by default BEAUTI will construct an XML file with standard BEAST trees, rather than MultiTypeTrees, we cannot use the default template (Standard.xml). Hence, from the *File* menu, select *Template* and then choose *MultiTypeBirthDeath*. 
 
 [[screens/2-choose-bdmm-template.png |width=300px]]
 
