@@ -280,7 +280,7 @@ and "Axis > Age" from the same menu.
 The following shows the final tree of `h3n2-bdmm-v2-samplingPrior.h3n2_2deme.map.trees` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
 
-[[screens/icyTree.svg]]
+[[screens/icyTreeMAP.png]]
 
 While IcyTree is useful for rapidly visualizing the results of an analysis, it
 is not nearly as feature-rich as FigTree and not as capable for producing
@@ -324,7 +324,7 @@ colour decreases.
 Once these style preferences have been set, you should see something similar to
 the following:
 
-[[screens/icyTreeSummary.svg]]
+[[screens/icyTreeSummary.png]]
 
 Here we have a full consensus tree annotated by the locations at coalescence
 nodes and showing node height uncertainty, with the widths of the edges
