@@ -198,21 +198,20 @@ platform, then select the file you generated in the last section as the input
 file.  (Refer to the documentation provided at
 [www.beast2.org](http://www.beast2.org/) for detailed instructions.)
 
-**If for some reason you have trouble running BEAST on the computer you are
-using for the tutorial or if anything else goes wrong, you can
-[[download the final log files|h3n2_2deme_logs.zip]] and use them to complete the
-tutorial.**
+Since the analysis will take a while, please can
+[[download the final log files|logs/h3n2-bdmm-analysis-files.zip]] and use them to complete the
+tutorial.
 
 # Analyzing the results
 
 The results of the analysis primarily consist of two parts:
 
-1. The parameter log, which is written to the file `h3n2_2deme.log`.
-2. The tree log, which is written to `h3n2_2deme.h3n2_2deme.trees`.
+1. The parameter log, which is written to the file `h3n2-bdmm-v2-samplingPrior.log`.
+2. The tree log, which is written to `h3n2-bdmm-v2-samplingPrior.h3n2_2deme.trees`.
 
-In addition, the file `h3n2_2deme.h3n2_2deme.map.trees` contains the running
+In addition, the file `h3n2-bdmm-v2-samplingPrior.h3n2_2deme.map.trees` contains the running
 estimate of the MAP tree as a function of MCMC step number, while the file
-`h3n2_2deme.h3n2_2deme.typedNode.trees` is the TreeAnnotator-compatible file
+`h3n2-bdmm-v2-samplingPrior.h3n2_2deme.typedNode.trees` is the TreeAnnotator-compatible file
 we'll use to assemble a summary tree.
 
 ## Parameter log file analysis
@@ -222,23 +221,23 @@ view the parameter log file. To do this, start Tracer and then press the "+"
 button in the top-left hand corner of the window (under "Trace files"). Select
 the log file for this analysis (`h3n2_2deme.log`) from the file selection dialog box.
 The "Traces" table will then be populated with parameters and summary
-statistics corresponding to our structured coalescent analysis.
+statistics corresponding to our multitype birth-death analysis.
 
 Important traces are:
-* `R0.t:h3n2_2deme1` and `R0.t:h3n2_2deme2`: These give the effective reproduction numbers for deme A and B, respectively.
+* `R0.t:h3n2_2deme1` and `R0.t:h3n2_2deme2`: These give the effective reproduction numbers for deme 1 (Hongkong) and 2 (New Zealand), respectively.
 
-* `rateMatrix.t:h3n2_2deme1`	`rateMatrix.t:h3n2_2deme2`: These give the (per lineage per year) migration rates from deme A to B and vice versa.
+* `rateMatrix.t:h3n2_2deme1`	`rateMatrix.t:h3n2_2deme2`: These give the (per lineage per year) migration rates from deme 1 to 2 and vice versa.
 
-* `Tree.t:h3n2_2deme.count_A_to_B`: these give the actual number of ancestral
-  migrations from location A to location B.
+* `Tree.t:h3n2_2deme.count_HongKong_to_NewZealand`: these give the actual number of ancestral
+  migrations from HongKong to New Zealand.
 
 The panels tabs at the top-right of the window can be used to display one or
 more selected traces in various ways.  For example, selecting the two R0 traces and choosing the "Marginal prob distribution" panel results in the following useful comparison between the sampled population size
 marginal posterior distributions:
 
-[[images_tutorial_short/Tracer.png]]
+[[screens/tracer-R0.png]]
 
-Note that many of the ESS values are still less than 200 - the arbitrary
+Note that some of the ESS values are still less than 200 - the arbitrary
 threshold for acceptability. If this analysis were part of a serious study you
 would want to run the chain for another few million iterations to improve
 these. (In BEAST 2, analyses can be resumed - the samples you've already
@@ -249,8 +248,7 @@ values are acceptable.
 
 The popular phylogenetic tree visualizer
 [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) can be used to visualize
-the sampled trees contained in the tree log `h3n2.h3n2.trees` and the MAP tree
-estimate log `h3n2.h3n2.map.trees`.  Be warned, however, that FigTree currently
+the sampled trees.  Be warned, however, that FigTree currently
 takes an extremely long time to load even relatively small (a few megabyte)
 MultiTypeTree logs.
 
