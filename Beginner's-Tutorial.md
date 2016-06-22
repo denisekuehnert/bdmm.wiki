@@ -275,12 +275,12 @@ shortcuts" from the "Help" menu.)
 Initially the trees edges will be uncoloured.  To colour the edges according to
 the edge type, open the "Style" menu, navigate to the "Colour edges by" submenu
 and select "type". A legend and axis can be added by choosing "Display legend"
-and "Display axis" from the same menu.
+and "Axis > Age" from the same menu.
 
-The following shows the final tree of `h3n2_2deme.h3n2_2deme.map.log` in IcyTree, which
+The following shows the final tree of `h3n2-bdmm-v2-samplingPrior.h3n2_2deme.map.trees` in IcyTree, which
 represents our sampled estimate of the MAP multi-type tree:
 
-[[images_tutorial_short/IcyTreeMAP.png]]
+[[screens/icyTree.svg]]
 
 While IcyTree is useful for rapidly visualizing the results of an analysis, it
 is not nearly as feature-rich as FigTree and not as capable for producing
@@ -301,12 +301,12 @@ in the tree log files. The MAP tree discards almost all of this information.
 
 We can make better use of our raw analysis results by using the TreeAnnotator
 program which is distributed with BEAST to analyze the
-`h3n2_2deme.h3n2_2deme.typedNode.trees` which were produced by our MCMC run.  To do this,
-simply load TreeAnnotator and select the `h3n2_2deme.h3n2_2deme.typedNode.trees` file as
-the input file and `h3n2_2deme.h3n2_2deme.summary.tree` as the output file.  Select "Mean
+`typedNode` trees which were produced by our MCMC run.  To do this,
+simply load TreeAnnotator and select the `typedNode` tree file as
+the input file and `h3n2-bdmm-v2-samplingPrior.h3n2_2deme.summary.trees` as the output file.  Select "Mean
 heights" from the "Node heights" menu and set the burn-in percentage to 10:
 
-[[images_tutorial_short/TreeAnnotator.png]]
+[[screens/treeannotator.png]]
 
 Pressing the "Run" button will now produce an annotated summary tree.
 
@@ -324,7 +324,7 @@ colour decreases.
 Once these style preferences have been set, you should see something similar to
 the following:
 
-[[images_tutorial_short/IcyTreeSummary.png]]
+[[screens/icyTreeSummary.svg]]
 
 Here we have a full consensus tree annotated by the locations at coalescence
 nodes and showing node height uncertainty, with the widths of the edges
@@ -338,12 +338,6 @@ only Hong Kong and New Zealand exist). By hovering the mouse cursor over the
 tiny edge above the root will bring up a table in which posterior probability
 of the displayed root location (`type.prob`) can be seen to be approximately
 90%. The analysis therefore strongly supports a Hong Kong origin over a New
-Zealand origin.  In contrast, the estimated MAP tree gives displays a root
-location of NZ.  Why is this?
-
-There are at least two answers to this.  Firstly, the MAP estimate is a
-(possibly poor) _estimate_ of the true MAP tree. Secondly, just because the MAP
-tree has the highest posterior density of any tree sampled, doesn't mean that
-its individual features are shared with most of the trees sampled.
+Zealand origin.  
 
 [Very useful final notes from Tim](https://github.com/CompEvol/MultiTypeTree/wiki/Beginner%27s-Tutorial-%28short-version%29#final-notes)
