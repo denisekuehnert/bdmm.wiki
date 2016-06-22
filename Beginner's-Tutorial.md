@@ -69,7 +69,7 @@ Once the template is loaded, we can load in our example sequence data.  In our c
 
 The lines beginning with ">" are labels for the sequences immediately
 following.  In general, these labels have no special format, but in this file
-each label is a underscore-delimited triple.  The first element of each triple
+each label is an underscore-delimited triple.  The first element of each triple
 is the GenBank accession number of the sequence, the second is the geographical
 region from which it was sampled, and the third is the time at which it was
 sampled measured in calendar years or fractions thereof.  (The ellipses are not
@@ -98,12 +98,12 @@ Once this file is loaded, your BEAUti screen should look something like the foll
 Once the data is loaded, the next step is to specify the times at which the sequences were sampled:
 
 1. Select the "Tip Dates" panel.
-2. Check the "use tip dates" checkbox.
+2. Check the "Use tip dates" checkbox.
 3. Click the "Guess" button at the top-right of the panel. This opens a dialog
    that allows sample times to be loaded from a file or inferred (guessed) from
    the sequence labels.
 4. Because the times are included as the last element of the
-   underscore-delimited triple in the header, choose the "use everything" radio
+   underscore-delimited sequence names, choose the "use everything" radio
    button and select "after last" from the drop-down menu. (Note that the
    underscore character is already chosen as the delimiter.)
 
@@ -127,7 +127,7 @@ to set the sample times:
 2. Click the "Guess" button at the top-right of the panel.  This opens the same
    dialog that we saw in the previous section.
 3. Because the locations are included as the second element of the
-   underscore-delimited triple in the header, choose the "split on character"
+   underscore-delimited sequence names, choose the "split on character"
    radio button and select group 2 from the drop-down menu.  (Note again that the
    underscore character is already chosen as the delimiter.)
 
@@ -170,13 +170,15 @@ Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the t
 [[screens/9-priors.png |width=600px]]
 
 
-Change the time at which the sampling rate changes from 0 to something positive. This should reflect when sampling of the data set started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, two of which are 0. They correspond to the time interval before sampling for each of the 2 types.
+Now, change the time at which sampling started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, let's call them [s11,s12,s21,s22]. The values s11 and s12 belong to type 1 and s21, s22 belong to type 2. The values s11 and s21 belong to the first interval, which is the time before the first sample, which is why s11=s21=0. 
+
+Leave the condition on survival box checked. 
 
 [[screens/9c-sampling-change-time.png|width=600px]]
 
 Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
-   is correct, but in general you will need to change this. 
+   is correct, but in general you should check your data and change this value accordingly. 
 
 [[screens/9b-treeprior-expanded.png |width=600px]]
 
