@@ -291,7 +291,7 @@ publication-quality graphics.  Happily, however, IcyTree can extract single
 trees from larger log files. Simply navigate to the desired tree, open the
 "File" menu, choose the "Export tree as" submenu and select "NEXUS file". (It
 is important to select "NEXUS" instead of "Newick" as the Newick format does
-not support the annotations that MultiTypeTree uses to mark the edge types.
+not support the annotations that MultiTypeTree uses to mark the edge types.)
 
 ## Producing a summary tree using TreeAnnotator
 
