@@ -4,7 +4,7 @@ In this tutorial (adapted from Tim Vaughan's [Structured Coalescent tutorial](ht
 [bdmm](https://github.com/denisekuehnert/bdmm) to perform a Bayesian
 phylogenetic analysis of an influenza data set using the multi-type birth-death
 model.
-(Note that both, the structured coalescent and the multi-type birth-death model, are tree priors implemented in BEAST2. Both of them utilize the multi-type tree structure of the MultiTypeTree package. While the structured coalescent is part of the MultiTypeTree package, the birth-death migration model has its own package bdmm.)
+(Note that both, the structured coalescent and the multi-type birth-death model, are tree priors implemented in BEAST2. Both of them utilize the multi-type tree structure of the MultiTypeTree package. While the structured coalescent is part of the MultiTypeTree package, the multi-type birth-death model has its own package bdmm (aka birth-death migration model).)
 
 
 The data set used in this tutorial is a thinned (60 sequence) subset of the
@@ -17,14 +17,13 @@ assembled from publicly-available data sets provided by various authors on
 
 In order to proceed, ensure you have the latest version (currently 2.4) of
 [BEAST 2](http://www.beast2.org/) installed.  To analyze the inference results
-you'll also need a recent versions of
+you'll also need a recent version of
 [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) and an up-to-date version of 
 [Google Chrome](http://www.google.com/chrome) or
 [Mozilla Firefox](https://www.mozilla.org/en-US/firefox/).
 
 
 ## Installing the bdmm package
-
 
 You can easily install this package via BEAUti's package manager.  To do this, follow these steps:
 
@@ -49,7 +48,7 @@ A BEAUTI template defines the basic structure and contents of your XML file. Bec
 
 ## Loading the data
 
-Once the template is loaded, we can load in our example sequence data.  In our case, this data is stored a FASTA file, the first few lines of which look like this:
+Once the template is loaded, we can load in our example sequence data.  In our case, this data is stored in a FASTA file, the first few lines of which look like this:
 ```
 > EU856841_HongKong_2005.34246575
 -----------GGGATAATTCTATTAACCATGAAGACTATCATTGCTTTGAGCTACATTT
@@ -118,7 +117,7 @@ times:
 
 ## Setting up locations
 
-Now we've specified the sampling times, we move on to specifying the sampling
+Now that we've specified the sampling times, we move on to specifying the sampling
 locations.  To do this, we follow a very similar set of steps to those we used
 to set the sample times:
 
@@ -157,7 +156,7 @@ dimensionless) but is instead a rate multiplier that in our case we fix at 1.
 For this analysis we assume a strict clock. Since our alignment contains
 sequences sampled at different times and those times are measured in years, we
 must use a real clock rate expressed in units of expected substitutions per
-site per year.  Usually the precise value is unknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  We set the clock rate to 0.005 to speed up mixing. The Clock Model panel should now look like this:
+site per year.  Usually the precise value is unknown and so the default behaviour of BEAUti is to assume this rate is to be estimated.  We set the clock rate to 0.005, which we know is much closer to the truth than the default 1, to speed up mixing. The Clock Model panel should now look like this:
 
 [[screens/8-strict-clock.png|width=600px]]
 
@@ -170,7 +169,7 @@ Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the t
 [[screens/9-priors.png |width=600px]]
 
 
-Now, change the time at which sampling started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, let's call them [s11,s12,s21,s22]. The values s11 and s12 belong to type 1 and s21, s22 belong to type 2. The values s11 and s21 belong to the first interval, which is the time before the first sample, which is why s11=s21=0. 
+Now, change the time at which sampling started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, let's call them [s11,s12,s21,s22]. The values s11 and s12 belong to type 1 (HongKong) and s21, s22 belong to type 2 (New Zealand). The values s11 and s21 belong to the first interval, which is the time before the first sample, which is why s11=s21=0. 
 
 Leave the condition on survival box checked. 
 
