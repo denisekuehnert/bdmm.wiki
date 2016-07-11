@@ -164,32 +164,20 @@ site per year.  Usually the precise value is unknown and so the default behaviou
 
 Because bdmm is a model-based prior on the (multi-type) tree distribution, setting up the "Priors" panel is a particularly important part of setting up this analysis.
 
-Click the arrow to the left of the `Tree.t:h3n2_2deme` parameter to expand the tree prior:
+It is important to change the time at which sampling started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, let's call them [s11,s12,s21,s22]. The values s11 and s12 belong to type 1 (HongKong) and s21, s22 belong to type 2 (New Zealand). The values s11 and s21 belong to the first interval, which is the time before the first sample, which is why s11=s21=0. 
+
 
 [[screens/9-priors.png |width=600px]]
 
-
-Now, change the time at which sampling started, counting from the time of the last sample. In our case, the time between the first and last sample is 5.57 (rounded UP). Note, that the sampling proportion has 4 entries, let's call them [s11,s12,s21,s22]. The values s11 and s12 belong to type 1 (HongKong) and s21, s22 belong to type 2 (New Zealand). The values s11 and s21 belong to the first interval, which is the time before the first sample, which is why s11=s21=0. 
-
 Leave the condition on survival box checked. 
-
-[[screens/9c-sampling-change-time.png|width=600px]]
-
 Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you should check your data and change this value accordingly. 
-
-[[screens/9b-treeprior-expanded.png |width=600px]]
 
 Click the arrows on the left-hand side of each parameter to alter
    the details of these priors. For example, we will set the rateMatrix prior distribution to Exp(1):
 
 [[screens/9d-prior-rateMatrix.png |width=600px]]
-
-Finally, the Priors panel should look like this: 
-
-[[screens/9e-priors-set.png |width=600px]]
-
 
 We will use the default set-up for the MCMC and save our file as usual. 
 
