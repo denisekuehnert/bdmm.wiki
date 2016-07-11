@@ -169,7 +169,10 @@ It is important to change the time at which sampling started, counting from the 
 
 [[screens/9-priors.png |width=600px]]
 
-Leave the condition on survival box checked. 
+When you expand the tree prior element, you can change the condition on survival setting. We'll leave the box checked. 
+
+[[screens/9b-condition.png |width=600px]]
+
 Ensure the value shown in the "State Number" spinner is equal to the
    number of types present in your model. In this case, the default value of 2
    is correct, but in general you should check your data and change this value accordingly. 
